@@ -1,54 +1,114 @@
-# SWYNEX Internship — Task 02: Outline Positioning
+# Outline Positioning — SWYNEX Task 02
 
-## Objective
-Define a value proposition and positioning direction for two market segments using the supplied fictional practice data and the preceding Task 01 segment model.
+A reproducible positioning analysis for a fictional market-entry case, completed as part of the SWYNEX Business Marketing Strategy Internship.
 
-## Selected segments
-- **Enterprise:** selected because it has the largest addressable market value in the Task 01 baseline.
-- **Mid-market:** selected because it has the largest reachable market value and the highest prospect-weighted conversion rate in the Task 01 baseline.
+> **Scope note:** This is a simulated project using the supplied synthetic practice data. The segment value propositions are strategic hypotheses—not validated customer findings or claims about an actual product.
 
-The value propositions are strategic hypotheses. The supplied files do not provide customer interviews, product capabilities, buying criteria, prices or competitor feature data.
+## Project objective
 
-## Project structure
-- `input/`: supplied Task 02 PDFs and CSV files, plus the Task 01 segment-model baseline.
-- `output/positioning-brief.docx`: main editable Positioning Brief.
-- `output/positioning-brief.md`: Markdown version of the brief.
-- `output/positioning-workbook.xlsx`: segment evidence, competitor label counts, assumptions and validation.
-- `output/segment-metrics.csv`: segment-level metrics recalculated from practice data.
-- `output/record-level-analysis.csv`: row-level calculations.
-- `output/competitor-label-counts.csv`: descriptive counts of anonymous competitor labels.
-- `src/run_analysis.py`: reproducible analysis, validation and document generation.
-- `validation/validation-results.csv`: completed validation cases.
-- `validation/completed-validation-template.csv`: supplied validation template populated.
-- `validation/evidence/`: individual evidence logs.
+Define and compare value propositions for two market segments using the supplied Task 02 dataset and the Task 01 segment model as the baseline.
 
-## Requirements
-Python 3.9+ recommended. Install:
+## Executive summary
+
+The analysis covers 24 records across three segments. It selects **Enterprise** and **Mid-market** for positioning:
+
+- **Enterprise** is selected for its largest addressable market value.
+- **Mid-market** is selected for its largest reachable market value and highest prospect-weighted conversion rate.
+
+| Segment | Prospects | Weighted conversion | Addressable market value* | Reachable market value* |
+|---|---:|---:|---:|---:|
+| Enterprise | 3,465 | 6.36% | 15,671,327.00 | 881,773.25 |
+| Mid-market | 2,749 | 6.73% | 14,251,718.00 | 960,936.14 |
+
+\* Values are in unspecified source currency units. `annual_value` is assumed to represent annual value per prospect/customer; the supplied data dictionary does not explicitly define its basis.
+
+## Proposed positioning
+
+### Enterprise
+
+- **Target profile (hypothesis):** Larger organisations that may have complex requirements and need to assess value across multiple teams or operations.
+- **Value proposition:** A structured, scalable approach that can be evaluated against organisation-wide requirements, supported by a clear business-value case and an adoption path tailored to stakeholder needs.
+- **Messaging pillars:** Scale and organisational fit; business case; adoption confidence.
+- **Evidence to obtain:** Product capacity and architecture, implementation references, security/compliance documentation, service-level commitments, and quantified customer outcomes.
+
+### Mid-market
+
+- **Target profile (hypothesis):** Growing businesses seeking practical outcomes with manageable cost, effort, and adoption time.
+- **Value proposition:** A focused, straightforward approach with transparent costs, manageable onboarding, and benefits that can be measured early.
+- **Messaging pillars:** Practical outcomes; ease of adoption; value transparency.
+- **Evidence to obtain:** Actual onboarding time, total cost, support coverage, product usability evidence, and customer outcome data.
+
+## Method
+
+The analysis calculates the following measures from the supplied records:
+
+- **Addressable market value** = `prospects × annual_value`
+- **Expected reachable prospects** = `prospects × conversion_pct / 100`
+- **Reachable market value** = `expected reachable prospects × annual_value`
+- **Weighted conversion rate** = `sum(expected reachable prospects) / sum(prospects) × 100`
+
+The Task 01 segment model is used as the segment-selection baseline. The analysis preserves the supplied field names and does not silently impute missing required values.
+
+## Validation
+
+Three validation cases are included with expected and observed outcomes and evidence logs:
+
+| Test | Scenario | Result |
+|---|---|---|
+| T01 | Normal input: supplied 24-row dataset | PASS — accepted |
+| T02 | Missing required `annual_value` | PASS — rejected |
+| T03 | Constraint violation: `conversion_pct = 125` | PASS — rejected |
+
+Detailed results are in `validation/validation-results.csv`; individual evidence logs are in `validation/evidence/`.
+
+## Repository structure
+
+```text
+input/       Original Task 02 source files and Task 01 baseline
+output/      Positioning brief, workbook, and analysis CSVs
+src/         Reproducible Python analysis script
+validation/  Validation results, completed template, and evidence logs
+README.md    Project overview and run instructions
+assumptions.md
+             Assumptions and limitations
+```
+
+Key deliverables:
+
+- `output/positioning-brief.docx` — editable positioning brief
+- `output/positioning-brief.md` — Markdown version of the brief
+- `output/positioning-workbook.xlsx` — analysis and supporting evidence workbook
+- `output/segment-metrics.csv` — segment-level metrics
+- `output/record-level-analysis.csv` — record-level calculations
+
+## Setup and execution
+
+**Requirements:** Python 3.9 or later.
+
+Install dependencies:
+
 ```powershell
 python -m pip install pandas numpy openpyxl python-docx
 ```
 
-## Run
-Open PowerShell in the project root (the folder containing `input`, `output`, `src`, and `validation`) and run:
+Run from the repository root (the folder containing `input`, `output`, `src`, and `validation`):
+
 ```powershell
 python src/run_analysis.py
 ```
-The script reads the original input files, checks constraints, calculates segment metrics, regenerates the positioning brief and workbook, and writes validation evidence. It does not overwrite the supplied input files.
 
-## Method and assumptions
-- The Task 01 segment model is used as the baseline for selecting the two segments.
-- Enterprise is prioritised for addressable scale; Mid-market for reachable value and weighted conversion.
-- `annual_value` is assumed to represent annual value per prospect/customer. The data dictionary does not explicitly define this.
-- No currency is specified; monetary values are reported in unspecified source currency units.
-- Competitor labels Fictional A/B/C are treated as anonymous descriptors only.
-- Segment needs and positioning directions are hypotheses, not validated customer research findings.
-- No product feature or capability information was supplied; do not make unverified product claims.
-- Required missing values are rejected, not imputed. Prospects and annual value must be non-negative; conversion percentage must be between 0 and 100 inclusive.
+The script reads the supplied inputs, checks constraints, recalculates segment metrics, regenerates the positioning brief and workbook, and writes validation evidence. It does not overwrite the supplied input files.
 
-## Validation
-- T01 Normal input: supplied 24-row dataset is accepted.
-- T02 Missing input: missing annual_value is rejected.
-- T03 Constraint violation: conversion_pct=125 is rejected.
+## Assumptions and limitations
 
-## Reproducibility
-The source data and Task 01 baseline are preserved in `input/`. Install dependencies and run the command above to regenerate the outputs.
+- The case is fictional and uses the supplied practice data.
+- `annual_value` is interpreted as annual value per prospect/customer; this interpretation is not explicitly defined in the data dictionary.
+- Currency is not specified; monetary values are therefore shown in unspecified source currency units.
+- Prospect counts are summed across records; no unique identifier is provided for deduplication.
+- Competitor labels (Fictional A/B/C) are anonymous descriptors only. The data does not support competitor feature, pricing, strength, or performance comparisons.
+- The dataset contains no customer interviews, buying criteria, product description, or capability list. Segment needs and value propositions are hypotheses requiring validation.
+- No product-specific superiority claims should be made until supported by product evidence and customer research.
+
+## Recommended next validation
+
+Validate each proposition through customer interviews, product-fit checks, pricing research, and collection of credible proof points before using the positioning externally.
