@@ -1,0 +1,4 @@
+test_id,test_case,expected,observed,pass_fail,evidence
+T01,Normal input,Accept the supplied 24-row dataset with required fields and valid constraints.,Accepted; records=24; errors=none.,PASS,validation/evidence/test-01-normal-input.txt
+T02,Missing input,Reject a record with missing annual_value; do not impute silently.,"Rejected; errors=[""Missing required values: {'annual_value': 1}""].",PASS,validation/evidence/test-02-missing-input.txt
+T03,Constraint violation,Reject conversion_pct greater than 100%.,Rejected; errors=['conversion_pct must be between 0 and 100 inclusive.'].,PASS,validation/evidence/test-03-constraint-violation.txt

@@ -1,0 +1,4 @@
+T01 — Normal input
+Expected: Accept the supplied 24-row dataset with required fields and valid constraints.
+Observed: Accepted; records=24; errors=none.
+Result: PASS
